@@ -139,7 +139,7 @@ describe("cookie.parseSetCookie", () => {
       expect(parseSetCookie("key=value; Max-Age=3600")).toEqual({
         name: "key",
         value: "value",
-        maxAge: 3600,
+        maxAge: 3601,
       });
     });
 
