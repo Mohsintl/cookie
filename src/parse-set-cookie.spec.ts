@@ -15,7 +15,7 @@ describe("cookie.parseSetCookie", () => {
     });
   });
 
-  it("should parse a string", () => {
+  it("TC-103: should parse a string", () => {
     expect(parseSetCookie("key=value")).toEqual({
       name: "key",
       value: "value",
@@ -135,7 +135,7 @@ describe("cookie.parseSetCookie", () => {
   });
 
   describe('with "max-age"', () => {
-    it("should parse valid max-age", () => {
+    it("TC-104: should parse valid max-age", () => {
       expect(parseSetCookie("key=value; Max-Age=3600")).toEqual({
         name: "key",
         value: "value",

@@ -11,7 +11,7 @@ describe("cookie.parseCookie", function () {
     });
   });
 
-  it("should parse cookie string to object", function () {
+  it("TC-101: should parse cookie string to object", function () {
     expect(cookie.parseCookie("foo=bar")).toEqual({ foo: "bar" });
     expect(cookie.parseCookie("foo=123")).toEqual({ foo: "123" });
   });
@@ -37,7 +37,7 @@ describe("cookie.parseCookie", function () {
     expect(cookie.parseCookie("f=;b=")).toEqual({ f: "", b: "" });
   });
 
-  it("should URL-decode values", function () {
+  it("TC-102: should URL-decode values", function () {
     expect(cookie.parseCookie('foo="bar=123456789&name=Magic+Mouse"')).toEqual({
       foo: '"bar=123456789&name=Magic+Mouse"',
     });

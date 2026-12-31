@@ -6,7 +6,7 @@ const cookieOctets =
   "^_`abcdefghijklmnopqrstuvwxyz{|}~";
 
 describe("cookie.stringifySetCookie", () => {
-  it("should serialize name and value", () => {
+  it("TC-105: should serialize name and value", () => {
     expect(stringifySetCookie({ name: "foo", value: "bar" })).toEqual(
       "foo=bar",
     );
@@ -251,7 +251,7 @@ describe("cookie.stringifySetCookie", () => {
   });
 
   describe('with "boolean attributes"', () => {
-    it("should include enabled flags", () => {
+    it("TC-106: should include enabled flags", () => {
       expect(
         stringifySetCookie({
           name: "foo",
