@@ -1,0 +1,37 @@
+# Written by 'tpb init'. Reports test results to TestersPlaybook and comments
+# on the pull request with what happened to the approved behaviours.
+name: TestersPlaybook
+
+on:
+  pull_request:
+  push:
+    branches: [master, testersplaybook-test]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      TPB_URL: https://testersplaybook.com
+      TPB_TOKEN: ${{ secrets.TPB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      # stringify-cookie.spec.ts generates over 63,000 tests (an 11.7 MB report),
+      # so it is left out of this report. ci.yml still runs it.
+      - name: Run tests
+        run: npx vitest run --exclude src/stringify-cookie.spec.ts --reporter=default --reporter=junit --outputFile.junit=results.xml
+      - name: Report results
+        if: always()
+        run: npx -y @testersplaybook/cli report results.xml --complete
+      - name: Check approved behaviours
+        if: always()
+        run: npx -y @testersplaybook/cli check --comment
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
