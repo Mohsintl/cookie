@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       TPB_URL: https://testersplaybook.com
-      TPB_TOKEN: ${{ secrets.TPB_TOKEN }}
+      TPB_TOKEN: ${{ secrets.TBP_TOKEN2 || secrets.TPB_TOKEN2 }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
