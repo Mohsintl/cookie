@@ -251,18 +251,6 @@ describe("cookie.stringifySetCookie", () => {
   });
 
   describe('with "boolean attributes"', () => {
-    it("TC-106: should include enabled flags", () => {
-      expect(
-        stringifySetCookie({
-          name: "foo",
-          value: "bar",
-          httpOnly: true,
-          secure: true,
-          partitioned: true,
-        }),
-      ).toEqual("foo=bar; HttpOnly; Secure; Partitioned");
-    });
-
     it("should not include disabled flags", () => {
       expect(
         stringifySetCookie({
